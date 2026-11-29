@@ -1,0 +1,13 @@
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Java build output
+backend/target/
+
+# Local test and IDE output
+coverage/
+.idea/
+*.iml

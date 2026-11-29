@@ -1,0 +1,79 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: vrindarajsi-store-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vrindarajsi}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:system123#}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+  mail:
+    host: ${SES_SMTP_HOST:}
+    port: ${SES_SMTP_PORT:587}
+    username: ${SES_SMTP_USERNAME:}
+    password: ${SES_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    access-token-minutes: ${JWT_ACCESS_MINUTES:15}
+    refresh-token-days: ${JWT_REFRESH_DAYS:30}
+    refresh-cookie-secure: ${REFRESH_COOKIE_SECURE:false}
+    verification-token-hours: ${JWT_VERIFICATION_TOKEN_HOURS:24}
+    reset-token-minutes: ${JWT_RESET_TOKEN_MINUTES:30}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  bootstrap:
+    admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  audit:
+    retention-days: ${AUDIT_RETENTION_DAYS:0}
+
+integrations:
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+    product-folder: ${CLOUDINARY_PRODUCT_FOLDER:vrindarajsi/products}
+  shiprocket:
+    api-email: ${SHIPROCKET_API_EMAIL:}
+    api-password: ${SHIPROCKET_API_PASSWORD:}
+    pickup-location: ${SHIPROCKET_PICKUP_LOCATION:}
+    webhook-token: ${SHIPROCKET_WEBHOOK_TOKEN:}
+  email:
+    enabled: ${EMAIL_ENABLED:false}
+    from: ${EMAIL_FROM_ADDRESS:}
+    storefront-base-url: ${STOREFRONT_BASE_URL:http://localhost:3000}
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
